@@ -1,0 +1,36 @@
+# -----------------------
+# Python
+# -----------------------
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Streamlit cache
+.streamlit/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# PyCharm
+.idea/
+
+# Environment variables
+.env
+
+# Output files (optional - if you don't want to track generated data)
+outputs/
+data/
+models/
+
+# Temporary files
+*.tmp
+*.bak
