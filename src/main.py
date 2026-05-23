@@ -1,25 +1,20 @@
-import pandas as pd
-import numpy as np
-import subprocess
 import warnings
-import joblib
-from statsmodels.tsa.holtwinters import ExponentialSmoothing
-from sklearn.metrics import mean_squared_error
 
-from model_selection import tune_sarima
-from prophet_model import run_prophet
+import joblib
+import numpy as np
+import pandas as pd
+from sklearn.metrics import mean_squared_error
+from statsmodels.tsa.holtwinters import ExponentialSmoothing
+
 from anomaly_detection import detect_anomalies
 from inventory_simulation import simulate_inventory
+from model_selection import tune_sarima
+from prophet_model import run_prophet
 
 warnings.filterwarnings("ignore")
 
-print("Step 1: Generating Data...")
-subprocess.run(["python", "src/data_generation.py"])
 
-print("Step 2: Preprocessing...")
-subprocess.run(["python", "src/preprocessing.py"])
-
-print("Step 3: Loading Data...")
+print("Step 1: Loading Data...")
 
 df = pd.read_csv("data/processed/processed_sales_data.csv")
 df["date"] = pd.to_datetime(df["date"])
@@ -29,7 +24,7 @@ store_product_pairs = df[["store_id", "product_id"]].drop_duplicates()
 all_forecasts = []
 model_summary = []
 
-print("Step 4: Running Multi-Model Forecasting...")
+print("Step 2: Running Multi-Model Forecasting...")
 
 for _, row in store_product_pairs.iterrows():
 

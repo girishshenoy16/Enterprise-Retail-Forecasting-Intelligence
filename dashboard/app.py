@@ -177,7 +177,7 @@ with st.expander("🔎 Model Performance Comparison"):
         "Prophet"
     ]
 
-    comparison_df = comparison_df.applymap(lambda x: f"{x:.2f}")
+    comparison_df = comparison_df.map(lambda x: f"{x:.2f}")
 
     comparison_df = comparison_df.reset_index(drop=True)
 

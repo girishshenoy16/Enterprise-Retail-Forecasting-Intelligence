@@ -5,4 +5,5 @@ statsmodels
 prophet
 plotly
 streamlit
+joblib
 matplotlib
